@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: music-bot
+    env: python
+    buildCommand: |
+      apt-get update && apt-get install -y ffmpeg libffi-dev libnacl-dev python3-dev
+      pip install --upgrade pip
+      pip install -r requirements.txt
+    startCommand: python bot.py
